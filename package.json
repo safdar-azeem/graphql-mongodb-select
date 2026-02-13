@@ -1,6 +1,6 @@
 {
   "name": "graphql-mongodb-select",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Apollo Server v5 plugin to automatically build MongoDB projections and populate objects from GraphQL queries",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -42,5 +42,14 @@
     "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.0"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "semi": false,
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "tabWidth": 2,
+    "endOfLine": "auto",
+    "bracketSameLine": true
   }
 }
