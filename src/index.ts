@@ -112,6 +112,7 @@ const buildProjectionAndPopulate = (
 							select: selectFields,
 						}
 						parentPopulate.populate.push(newPopulate)
+						projectionFields.push(key)
 						// Recursively process deeper nesting
 						processFields(value, fieldPath, newPopulate)
 					} else {
@@ -125,6 +126,8 @@ const buildProjectionAndPopulate = (
 						// Recursively process deeper nesting
 						processFields(value, fieldPath, newPopulate)
 					}
+				} else {
+					// Skipping nested object as it has no subfields
 				}
 			} else if (typeof value === 'boolean' && value) {
 				// Simple field to include in projection
@@ -252,18 +255,9 @@ const createSmartFetchPlugin = (
 												)
 
 												const finalPopulate = populate
-													?.map((e) => {
-														return e['populate']
-															? e['populate']
-															: e
-													})
-													.flat()
 
 												// Attach projection and populate options to the context
-												const project =
-													convertPopulateToProject(
-														populate,
-													)
+												const project: any = {}
 
 												if (rootProjection) {
 													rootProjection.forEach(
