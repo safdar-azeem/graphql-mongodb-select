@@ -1,6 +1,6 @@
 {
   "name": "graphql-mongodb-select",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Graphql plugin to automatically build MongoDB projections and populate objects from GraphQL queries",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -11,6 +11,9 @@
     "graphql",
     "mongodb",
     "apollo-server",
+    "graphql-plugin",
+    "graphql-smart-fetch",
+    "smart-fetch",
     "projection",
     "populate",
     "mongoose",
