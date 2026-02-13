@@ -1,0 +1,42 @@
+{
+  "name": "graphql-mongodb-select",
+  "version": "0.0.2",
+  "description": "Apollo Server v5 plugin to automatically build MongoDB projections and populate objects from GraphQL queries",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "author": "safdar-azeem",
+  "repository": "https://github.com/safdar-azeem/graphql-mongodb-select",
+  "license": "MIT",
+  "keywords": [
+    "graphql",
+    "mongodb",
+    "apollo-server",
+    "projection",
+    "populate",
+    "mongoose",
+    "plugin"
+  ],
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "yarn build",
+    "clean": "rm -rf dist",
+    "playground": "ts-node playground/server.ts",
+    "playground:client": "ts-node playground/client.ts"
+  },
+  "peerDependencies": {
+    "@apollo/server": "^5.0.0",
+    "graphql": "^16.8.0"
+  },
+  "devDependencies": {
+    "@apollo/server": "^5.0.0",
+    "@types/mongoose": "^5.11.97",
+    "@types/node": "^20.11.0",
+    "graphql": "^16.8.0",
+    "mongoose": "^9.2.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  }
+}
