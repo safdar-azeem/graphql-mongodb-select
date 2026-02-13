@@ -1,0 +1,74 @@
+
+> graphql-mongodb-select@0.0.2 test
+> jest playground/tests/nested.test.ts
+
+FAIL playground/tests/nested.test.ts
+  ● Test suite failed to run
+
+    [96msrc/index.ts[0m:[93m136[0m:[93m21[0m - [91merror[0m[90m TS2304: [0mCannot find name 'value'.
+
+    [7m136[0m   } else if (typeof value === 'boolean' && value) {
+    [7m   [0m [91m                    ~~~~~[0m
+    [96msrc/index.ts[0m:[93m136[0m:[93m44[0m - [91merror[0m[90m TS2304: [0mCannot find name 'value'.
+
+    [7m136[0m   } else if (typeof value === 'boolean' && value) {
+    [7m   [0m [91m                                           ~~~~~[0m
+    [96msrc/index.ts[0m:[93m138[0m:[93m27[0m - [91merror[0m[90m TS2304: [0mCannot find name 'key'.
+
+    [7m138[0m     projectionFields.push(key)
+    [7m   [0m [91m                          ~~~[0m
+    [96msrc/index.ts[0m:[93m143[0m:[93m7[0m - [91merror[0m[90m TS2304: [0mCannot find name 'parentPopulate'.
+
+    [7m143[0m   if (parentPopulate && projectionFields.length > 0) {
+    [7m   [0m [91m      ~~~~~~~~~~~~~~[0m
+    [96msrc/index.ts[0m:[93m143[0m:[93m25[0m - [91merror[0m[90m TS2304: [0mCannot find name 'projectionFields'.
+
+    [7m143[0m   if (parentPopulate && projectionFields.length > 0) {
+    [7m   [0m [91m                        ~~~~~~~~~~~~~~~~[0m
+    [96msrc/index.ts[0m:[93m144[0m:[93m4[0m - [91merror[0m[90m TS2304: [0mCannot find name 'parentPopulate'.
+
+    [7m144[0m    parentPopulate.select = projectionFields.join(' ')
+    [7m   [0m [91m   ~~~~~~~~~~~~~~[0m
+    [96msrc/index.ts[0m:[93m144[0m:[93m28[0m - [91merror[0m[90m TS2304: [0mCannot find name 'projectionFields'.
+
+    [7m144[0m    parentPopulate.select = projectionFields.join(' ')
+    [7m   [0m [91m                           ~~~~~~~~~~~~~~~~[0m
+    [96msrc/index.ts[0m:[93m147[0m:[93m10[0m - [91merror[0m[90m TS2304: [0mCannot find name 'projectionFields'.
+
+    [7m147[0m   return projectionFields
+    [7m   [0m [91m         ~~~~~~~~~~~~~~~~[0m
+    [96msrc/index.ts[0m:[93m150[0m:[93m25[0m - [91merror[0m[90m TS2304: [0mCannot find name 'processFields'.
+
+    [7m150[0m  const rootProjection = processFields(requestedFields)
+    [7m   [0m [91m                        ~~~~~~~~~~~~~[0m
+    [96msrc/index.ts[0m:[93m150[0m:[93m39[0m - [91merror[0m[90m TS2552: [0mCannot find name 'requestedFields'. Did you mean 'getRequestedFields'?
+
+    [7m150[0m  const rootProjection = processFields(requestedFields)
+    [7m   [0m [91m                                      ~~~~~~~~~~~~~~~[0m
+
+      [96msrc/index.ts[0m:[93m26[0m:[93m7[0m
+        [7m26[0m const getRequestedFields = (info: GraphQLResolveInfo): Record<string, any> => {
+        [7m  [0m [96m      ~~~~~~~~~~~~~~~~~~[0m
+        'getRequestedFields' is declared here.
+    [96msrc/index.ts[0m:[93m262[0m:[93m21[0m - [91merror[0m[90m TS7006: [0mParameter 'e' implicitly has an 'any' type.
+
+    [7m262[0m              ?.map((e) => {
+    [7m   [0m [91m                    ~[0m
+    [96msrc/index.ts[0m:[93m274[0m:[93m16[0m - [91merror[0m[90m TS7006: [0mParameter 'field' implicitly has an 'any' type.
+
+    [7m274[0m               (field) => {
+    [7m   [0m [91m               ~~~~~[0m
+    [96msrc/index.ts[0m:[93m136[0m:[93m5[0m - [91merror[0m[90m TS1128: [0mDeclaration or statement expected.
+
+    [7m136[0m   } else if (typeof value === 'boolean' && value) {
+    [7m   [0m [91m    ~~~~[0m
+    [96msrc/index.ts[0m:[93m153[0m:[93m1[0m - [91merror[0m[90m TS1128: [0mDeclaration or statement expected.
+
+    [7m153[0m }
+    [7m   [0m [91m~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        3.183 s
+Ran all test suites matching playground/tests/nested.test.ts.
