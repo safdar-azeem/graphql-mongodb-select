@@ -23,6 +23,7 @@
     "build": "tsc",
     "prepublishOnly": "yarn build",
     "clean": "rm -rf dist",
+    "test": "jest --runInBand",
     "playground": "ts-node playground/server.ts",
     "playground:client": "ts-node playground/client.ts"
   },
@@ -32,10 +33,13 @@
   },
   "devDependencies": {
     "@apollo/server": "^5.0.0",
+    "@types/jest": "^30.0.0",
     "@types/mongoose": "^5.11.97",
-    "@types/node": "^20.11.0",
+    "@types/node": "^25.2.3",
     "graphql": "^16.8.0",
+    "jest": "^30.2.0",
     "mongoose": "^9.2.1",
+    "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.0"
   }
