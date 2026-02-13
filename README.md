@@ -42,7 +42,7 @@ Add the `@smartFetch` directive to your GraphQL schema. Apply it to the fields y
 directive @smartFetch(field: String) on FIELD_DEFINITION
 
 type Query {
-	users: [User!]! @smartFetch
+  users: [User!]! @smartFetch
 }
 ```
 
@@ -55,7 +55,7 @@ Ensure your Apollo Server context includes the properties where the plugin will 
 import { AutoProjectAndPopulateContext } from 'graphql-mongodb-select'
 
 export interface MyContext extends AutoProjectAndPopulateContext {
-	// ... your other context types (user, token, etc.)
+  // ... your other context types (user, token, etc.)
 }
 ```
 
@@ -71,11 +71,9 @@ import { typeDefs, resolvers } from './schema'
 import { MyContext } from './context'
 
 const server = new ApolloServer<MyContext>({
-	typeDefs,
-	resolvers,
-	plugins: [
-		createSmartFetchPlugin({ excludePaths: ['pageInfo', 'totalCount'] }),
-	],
+  typeDefs,
+  resolvers,
+  plugins: [createSmartFetchPlugin({ excludePaths: ['pageInfo', 'totalCount'] })],
 })
 ```
 
@@ -86,20 +84,17 @@ In your GraphQL resolvers, access the generated `$project` and `populate` object
 ```typescript
 // resolvers.ts
 export const resolvers = {
-	Query: {
-		users: async (_, args, context) => {
-			const { $project, populate } = context
+  Query: {
+    users: async (_, args, context) => {
+      const { $project, populate } = context
 
-			const { $project, populate } = context
+      const { $project, populate } = context
 
-			const result = await UserModel.find()
-				.select($project)
-				.populate(populate)
-				.exec()
+      const result = await UserModel.find().select($project).populate(populate).exec()
 
-			return result
-		},
-	},
+      return result
+    },
+  },
 }
 ```
 
