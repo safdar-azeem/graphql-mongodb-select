@@ -1,6 +1,6 @@
 {
   "name": "graphql-mongodb-select",
-  "version": "0.0.4",
+  "version": "0.0.3",
   "description": "Graphql plugin to automatically build MongoDB projections and populate objects from GraphQL queries",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -28,7 +28,10 @@
     "clean": "rm -rf dist",
     "test": "jest --runInBand",
     "playground": "ts-node playground/server.ts",
-    "playground:client": "ts-node playground/client.ts"
+    "playground:client": "ts-node playground/client.ts",
+    "release:patch": "npm version patch && npm publish",
+    "release:minor": "npm version minor && npm publish",
+    "release:major": "npm version major && npm publish"
   },
   "peerDependencies": {
     "@apollo/server": "^5.0.0",
