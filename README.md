@@ -1,6 +1,6 @@
 # graphql-mongodb-select
 
-An Apollo Server v5 plugin designed to automatically translate GraphQL query selections into MongoDB projections (`$project`) and Mongoose `populate` options. Optimize your database calls by fetching exactly what the client requests, completely avoiding over-fetching.
+A Graphql plugin designed to automatically translate GraphQL query selections into MongoDB projections (`$project`) and Mongoose `populate` options. Optimize your database calls by fetching exactly what the client requests, completely avoiding over-fetching on database calls.
 
 ## Features
 
@@ -12,6 +12,7 @@ An Apollo Server v5 plugin designed to automatically translate GraphQL query sel
 ## Installation
 
 Using Yarn:
+
 ```bash
 yarn add graphql-mongodb-select
 
@@ -26,9 +27,9 @@ npm install graphql-mongodb-select
 
 ## Prerequisites
 
-* Node.js >= 18
-* `@apollo/server` >= 5.0.0 (Also works with v4)
-* `graphql` >= 16.0.0
+- Node.js >= 18
+- `@apollo/server` >= 5.0.0 (Also works with v4)
+- `graphql` >= 16.0.0
 
 ## Usage
 
@@ -37,12 +38,12 @@ npm install graphql-mongodb-select
 Add the `@smartFetch` directive to your GraphQL schema. Apply it to the fields you want to automatically resolve.
 
 ```graphql
+# schema.graphql
 directive @smartFetch(field: String) on FIELD_DEFINITION
 
 type Query {
-  users: [User!]! @smartFetch
+	users: [User!]! @smartFetch
 }
-
 ```
 
 ### 2. Extend your Apollo Context
@@ -50,12 +51,12 @@ type Query {
 Ensure your Apollo Server context includes the properties where the plugin will inject the `$project` and `populate` data.
 
 ```typescript
+// context.ts
 import { AutoProjectAndPopulateContext } from 'graphql-mongodb-select'
 
 export interface MyContext extends AutoProjectAndPopulateContext {
-  // ... your other context types (user, token, etc.)
+	// ... your other context types (user, token, etc.)
 }
-
 ```
 
 ### 3. Add the Plugin to Apollo Server
@@ -63,19 +64,19 @@ export interface MyContext extends AutoProjectAndPopulateContext {
 Register the `createSmartFetchPlugin` in your Apollo Server initialization. You can pass options like `excludePaths` to ignore certain GraphQL fields that do not map to your database.
 
 ```typescript
+// server.ts
 import { ApolloServer } from '@apollo/server'
 import { createSmartFetchPlugin } from 'graphql-mongodb-select'
 import { typeDefs, resolvers } from './schema'
 import { MyContext } from './context'
 
 const server = new ApolloServer<MyContext>({
-  typeDefs,
-  resolvers,
-  plugins: [
-    createSmartFetchPlugin({ excludePaths: ['pageInfo', 'totalCount'] }),
-  ],
+	typeDefs,
+	resolvers,
+	plugins: [
+		createSmartFetchPlugin({ excludePaths: ['pageInfo', 'totalCount'] }),
+	],
 })
-
 ```
 
 ### 4. Use in Resolvers
@@ -83,27 +84,23 @@ const server = new ApolloServer<MyContext>({
 In your GraphQL resolvers, access the generated `$project` and `populate` objects from the context and pass them to your Mongoose queries.
 
 ```typescript
+// resolvers.ts
 export const resolvers = {
-  Query: {
-    users: async (_, args, context) => {
-      const { $project, populate } = context
+	Query: {
+		users: async (_, args, context) => {
+			const { $project, populate } = context
 
-      const query = UserModel.find()
+			const { $project, populate } = context
 
-      if ($project && Object.keys($project).length > 0) {
-        // Alternatively, use .select() with converted projection
-        query.select($project) 
-      }
+			const result = await UserModel.find()
+				.select($project)
+				.populate(populate)
+				.exec()
 
-      if (populate && populate.length > 0) {
-        query.populate(populate)
-      }
-
-      return await query.exec()
-    },
-  },
+			return result
+		},
+	},
 }
-
 ```
 
 ## How it Works
