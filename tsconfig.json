@@ -4,13 +4,16 @@
     "module": "CommonJS",
     "declaration": true,
     "outDir": "./dist",
-    "rootDir": "./src",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "moduleResolution": "node",
-    "ignoreDeprecations": "5.0"
+    "ignoreDeprecations": "5.0",
+    "types": [
+      "node",
+      "jest"
+    ]
   },
   "include": [
     "src/**/*"
@@ -18,5 +21,11 @@
   "exclude": [
     "node_modules",
     "dist"
+  ],
+  "files": [
+    "playground/tests/test-utils.ts",
+    "playground/tests/authors.test.ts",
+    "playground/tests/books.test.ts",
+    "playground/tests/nested.test.ts"
   ]
 }
