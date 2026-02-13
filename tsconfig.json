@@ -20,12 +20,7 @@
   ],
   "exclude": [
     "node_modules",
-    "dist"
-  ],
-  "files": [
-    "playground/tests/test-utils.ts",
-    "playground/tests/authors.test.ts",
-    "playground/tests/books.test.ts",
-    "playground/tests/nested.test.ts"
+    "dist",
+    "playground"
   ]
 }
