@@ -11,17 +11,22 @@ import { seedDatabase } from './seed'
 
 const MONGODB_URI = 'mongodb://localhost:27017/playground'
 
-async function startServer() {
-	await mongoose.connect(MONGODB_URI)
-	console.log('Connected to MongoDB')
-
-	await seedDatabase()
-
+export async function createApolloServer() {
 	const server = new ApolloServer<AutoProjectAndPopulateContext>({
 		typeDefs,
 		resolvers,
 		plugins: [createSmartFetchPlugin({ excludePaths: ['__typename'] })],
 	})
+	return server
+}
+
+export async function startServer() {
+	await mongoose.connect(MONGODB_URI)
+	console.log('Connected to MongoDB')
+
+	await seedDatabase()
+
+	const server = await createApolloServer()
 
 	const { url } = await startStandaloneServer(server, {
 		listen: { port: 4000 },
@@ -32,8 +37,11 @@ async function startServer() {
 	})
 
 	console.log(`🚀  Server ready at: ${url}`)
+	return { server, url }
 }
 
-startServer().catch((err) => {
-	console.error(err)
-})
+if (require.main === module) {
+	startServer().catch((err) => {
+		console.error(err)
+	})
+}
